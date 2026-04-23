@@ -1,0 +1,82 @@
+%cursos
+curso(1, informatica).
+curso(2, eletro_eletronica).
+
+%mateira
+% materia(Codigo, Nome, AulasSemana)
+materia(1, tecnicas_de_programacao, 8).
+materia(2, programacao_orientada_a_objetos, 5).
+materia(3, estruturas_de_dados, 4).
+materia(4, topicos_em_metodologias_de_programacao, 3).
+materia(5, circuitos_eletricos, 4).
+materia(6, eletronica_digital, 5).
+materia(7, arquitetura_de_computadores, 6).
+materia(8, microcontroladores, 4).
+
+%curriculo
+% curriculo(Curso, ListaDeMaterias)
+curriculo(1, [1,2,3,4]).
+curriculo(2, [5,6,7,8]).
+
+%alunos
+aluno(12808, jose).
+aluno(12080, marcos).
+aluno(12909, joao).
+aluno(12090, ana).
+aluno(99999, teste).
+
+%cursa o que
+cursa(12909, 1).
+cursa(12080, 2).
+cursa(12090, 2).
+cursa(12808, 1).
+cursa(11111, 1).
+
+%hhistoricos
+% item(Materia, Semestre, Ano, Nota, Frequencia)
+historico(12808, [
+    item(1,1,2012,3.0,0.77),
+    item(1,2,2013,6.5,0.90),
+    item(5,1,2014,8.0,0.80)
+]).
+
+historico(12909, [
+    item(1,1,2012,7.0,0.80),
+    item(2,2,2013,8.5,0.80),
+    item(3,1,2014,5.0,0.75)
+]).
+
+historico(12080, [
+    item(5,1,2012,6.0,0.70),
+    item(5,2,2013,7.5,0.90),
+    item(6,1,2014,5.0,0.90)
+]).
+
+historico(12090, [
+    item(7,1,2012,6.0,0.75),
+    item(8,2,2014,8.0,0.89)
+]).
+
+historico(11111, [
+    item(1,1,2020,7.0,0.80),
+    item(2,1,2020,8.0,0.90),
+    item(3,1,2020,6.0,0.75),
+    item(4,1,2020,9.0,0.85)
+]).
+
+% Item 1.
+passou(RA, CM) :-
+    historico(RA, Itens),
+    member(item(CM,_,_,Nota,Freq), Itens),
+    Nota >= 5.0,
+    Freq >= 0.75.
+
+passou_em_todas(_, []).
+passou_em_todas(RA, [E|R]) :-
+    passou(RA, E),
+    passou_em_todas(RA, R).
+
+concluiu(RA, CC) :-
+    cursa(RA, CC),
+    curriculo(CC, Materias),
+    passou_todas(RA, Materias).
