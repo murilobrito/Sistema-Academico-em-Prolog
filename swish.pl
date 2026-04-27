@@ -80,3 +80,25 @@ concluiu(RA, CC) :-
     cursa(RA, CC),
     curriculo(CC, Materias),
     passou_todas(RA, Materias).
+
+
+% Item 2.
+
+falta_codigos(_, [], []).
+falta_codigos(RA, [M|R], Faltam) :-
+    passou(RA, M),
+    !,
+    falta_codigos(RA, R, Faltam).
+falta_codigos(RA, [M|R], [M|Faltam]) :-
+    falta_codigos(RA, R, Faltam).
+
+
+converte_nomes([], []).
+converte_nomes([C|R], [N|RN]) :-
+    materia(C, N, _),
+    converte_nomes(R, RN).
+
+falta(RA, CC, OQUE) :-
+    curriculo(CC, Materias),
+    falta_codigos(RA, Materias, CodigosFaltantes),
+    converte_nomes(CodigosFaltantes, OQUE).	
