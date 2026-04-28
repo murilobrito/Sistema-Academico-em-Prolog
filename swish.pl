@@ -32,7 +32,7 @@ cursa(12090, 2).
 cursa(12808, 1).
 cursa(11111, 1).
 
-%hhistoricos
+%historicos
 % item(Materia, Semestre, Ano, Nota, Frequencia)
 historico(12808, [
     item(1,1,2012,3.0,0.77),
@@ -65,9 +65,15 @@ historico(11111, [
 ]).
 
 % Item 1.
+
+existe(X, [X|_]).
+
+existe(X, [_|Resto]) :-
+    existe(X, Resto).
+    
 passou(RA, CM) :-
     historico(RA, Itens),
-    member(item(CM,_,_,Nota,Freq), Itens),
+    existe(item(CM,_,_,Nota,Freq), Itens),
     Nota >= 5.0,
     Freq >= 0.75.
 
