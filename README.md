@@ -18,6 +18,7 @@ Projeto desenvolvido em Prolog para simular um sistema acadêmico com gerenciame
 # Relato
 
 ### Murilo:
+Durante o desenvolvimento do projeto, minha principal dificuldade foi compreender melhor a lógica do Prolog, por ser uma linguagem de programação bastante diferente das linguagens tradicionais com as quais eu já tinha mais familiaridade. Inicialmente, consegui entender exercícios mais simples, mas para esta atividade foi necessário expandir minha visão sobre programação lógica, aprofundando o uso de recursão, manipulação de listas, functors e criação manual de regras para resolver problemas mais complexos. Esse processo exigiu maior adaptação, estudo e prática, contribuindo significativamente para meu aprendizado na linguagem.
 ### Hugo:
 Durante o desenvolvimento dos Itens 3 e 4, a principal dificuldade encontrada foi a manipulação de listas sem a utilização do predicado pronto member/2, que normalmente simplifica verificações de pertencimento. Como o uso desse predicado não era permitido, foi necessário adaptar a lógica utilizando o predicado existe/2, desenvolvido no Item 1.
 
