@@ -102,3 +102,54 @@ falta(RA, CC, OQUE) :-
     curriculo(CC, Materias),
     falta_codigos(RA, Materias, CodigosFaltantes),
     converte_nomes(CodigosFaltantes, OQUE).	
+
+% Item 3.
+
+pertence(X, [X|_]).
+pertence(X, [_|T]) :- pertence(X, T).
+
+materias_aprovadas(_, [], []).
+materias_aprovadas(RA, [item(CM,_,_,Nota,Freq)|T], [CM|R]) :-
+    Nota >= 5.0,
+    Freq >= 0.75,
+    materias_aprovadas(RA, T, R).
+materias_aprovadas(RA, [item(_,_,_,Nota,Freq)|T], R) :-
+    ( Nota < 5.0 ; Freq < 0.75 ),
+    materias_aprovadas(RA, T, R).
+
+extra_lista([], _, []).
+extra_lista([CM|T], Curriculo, [NM|R]) :-
+    \+ pertence(CM, Curriculo),
+    materia(CM, NM, _),
+    extra_lista(T, Curriculo, R).
+extra_lista([CM|T], Curriculo, R) :-
+    pertence(CM, Curriculo),
+    extra_lista(T, Curriculo, R).
+
+extra(RA, CC, Quais) :-
+    historico(RA, Itens),
+    materias_aprovadas(RA, Itens, Aprovadas),
+    curriculo(CC, Curriculo),
+    extra_lista(Aprovadas, Curriculo, Quais).
+
+% Item 4.
+
+conta_cumpridas(_, [], 0).
+conta_cumpridas(RA, [CM|T], N) :-
+    passou(RA, CM), !,
+    conta_cumpridas(RA, T, N1),
+    N is N1 + 1.
+conta_cumpridas(RA, [_|T], N) :-
+    conta_cumpridas(RA, T, N).
+
+tamanho([], 0).
+tamanho([_|T], N) :-
+    tamanho(T, N1),
+    N is N1 + 1.
+
+jafoi(CC, RA, Quanto) :-
+    curriculo(CC, Curriculo),
+    tamanho(Curriculo, Total),
+    Total > 0,
+    conta_cumpridas(RA, Curriculo, Cumpridas),
+    Quanto is (Cumpridas / Total) * 100.0.
