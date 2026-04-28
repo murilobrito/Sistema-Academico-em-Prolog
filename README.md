@@ -8,8 +8,8 @@ Projeto desenvolvido em Prolog para simular um sistema acadêmico com gerenciame
 
 - **15/04/2026** – Revisão e estudo de conceitos fundamentais de Prolog, incluindo functors, listas e estruturação de fatos e regras. *(Hugo, Murilo)*
 - **16/04/2026** – Análise do enunciado, planejamento da estrutura lógica do sistema e desenvolvimento inicial da lógica do predicado `concluiu()`. *(Hugo, Murilo)*
-- **23/04/2026** – Implementação, testes e finalização do Item 1: verificação de conclusão de curso. *(Murilo)*
-- **25/04/2026** – Desenvolvimento, testes e conclusão do Item 2: identificação de matérias pendentes para conclusão do curso. *(Murilo)*
+- **22/04/2026** – Implementação, testes e finalização do Item 1: verificação de conclusão de curso. *(Murilo - 19h às 21h)*
+- **25/04/2026** – Desenvolvimento, testes e conclusão do Item 2: identificação de matérias pendentes para conclusão do curso. *(Murilo - 19h às 21h)*
 - **26/04/2026** – Desenvolvimento do Item 3: criação da lógica para identificar matérias extracurriculares a partir do histórico do aluno, incluindo filtragem de disciplinas aprovadas e comparação com o currículo do curso. *(Hugo – 15:30 às 21:00)*
 - **27/04/2026** – Implementação e testes do Item 4: cálculo do percentual de progresso do aluno no curso com base nas disciplinas obrigatórias cumpridas. Ajustes finais para padronização do código utilizando o predicado existe/2 e revisão da integração entre os itens. *(Hugo – 20:30 às 22:30)*
 
