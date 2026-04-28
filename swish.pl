@@ -85,7 +85,7 @@ passou_em_todas(RA, [E|R]) :-
 concluiu(RA, CC) :-
     cursa(RA, CC),
     curriculo(CC, Materias),
-    passou_todas(RA, Materias).
+    passou_em_todas(RA, Materias).
 
 
 % Item 2.
